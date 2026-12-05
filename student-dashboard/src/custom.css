@@ -1,0 +1,182 @@
+/* DASHBOARD HEADER */
+
+.dashboard-header {
+  background: rgb(0, 0, 0);
+  padding: 25px 5%;
+  border-bottom: 1px solid #e5e7eb;
+  display: inline;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.header-content h1 {
+  color: #f0c0ff;
+  font-size: 28px;
+  /*margin: 0;*/
+  text-align: center;
+}
+
+.header-content p {
+  color: #c276e3;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.navbar {
+  display: inline;
+  gap: 20px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #64748b;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.navbar a:hover {
+  background: #4113cb;
+  color: #16c50d;
+}
+
+/* STAT BADGES */
+
+.stats-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 30px 5% 15px;
+}
+
+.stat-badge {
+  background: rgb(0, 0, 0);
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 2px;
+  min-width: 50px;
+  /*box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);*/
+  display: inline-block;
+  flex-direction: column;
+  gap: 8px;
+  color: white;
+  font-weight: 500;
+}
+
+.stat-badge span {
+  color: white;
+  font-size: 14px;
+}
+
+.stat-badge strong {
+  color: #7047eb;
+  font-size: 25px;
+}
+
+/* STUDENT HEADING */
+
+.student-heading {
+  margin: 25px 5% 15px;
+  color: black;
+  font-size: 24px;
+}
+
+/* STUDENT GRID */
+
+.student-grid {
+  width: 90%;
+  margin: 20px auto 40px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+/* STUDENT CARD */
+
+.student-card {
+  background: rgba(255, 255, 255, 0.845);
+  padding: 25px;
+  border: 2px solid #edc3ff;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  transition: 0.3s ease;
+}
+
+.student-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* STUDENT INFORMATION */
+
+.student-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.student-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #f0ebff;
+  border: 3px solid #e5dcff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.student-info p {
+  margin: 7px 0;
+  font-size: 15px;
+  color: black;
+  font-weight: 400;
+}
+
+.student-info p:first-of-type {
+  font-size: 19px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* COURSE TAGS */
+
+.course-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.course-tag {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 20px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+  .student-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .stats-container {
+    flex-direction: column;
+  }
+}
