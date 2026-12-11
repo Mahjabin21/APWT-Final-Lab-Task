@@ -1,6 +1,4 @@
-/* =====================================
-   1. DASHBOARD HEADER
-===================================== */
+/*DASHBOARD HEADER*/
 
 .dashboard-header {
   background: rgb(0, 0, 0);
@@ -31,9 +29,7 @@
   text-align: center;
 }
 
-/* =====================================
-   2. NAVIGATION
-===================================== */
+/*NAVIGATION*/
 
 .nav-list {
   display: flex;
@@ -55,9 +51,7 @@
   color: white;
 }
 
-/* =====================================
-   3. STAT BADGES
-===================================== */
+/*STAT BADGES*/
 
 .stats-container {
   display: flex;
@@ -85,9 +79,7 @@
   color: #ffffff;
   font-size: 14px;
 }
-/* =====================================
-   4. STUDENT HEADING
-===================================== */
+/* STUDENT HEADING*/
 
 .student-heading {
   margin: 25px 5% 15px;
@@ -95,9 +87,7 @@
   font-size: 24px;
 }
 
-/* =====================================
-   5. STUDENT GRID
-===================================== */
+/*STUDENT GRID*/
 
 .student-grid {
   width: 90%;
@@ -108,9 +98,7 @@
   gap: 25px;
 }
 
-/* =====================================
-   6. INDIVIDUAL STUDENT CARD
-===================================== */
+/*INDIVIDUAL STUDENT CARD*/
 
 .student-card {
   background: rgba(255, 255, 255, 0.95);
@@ -130,9 +118,7 @@
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
 
-/* =====================================
-   7. STUDENT INFORMATION
-===================================== */
+/*STUDENT INFORMATION*/
 
 .student-info {
   display: flex;
@@ -168,9 +154,7 @@
   color: #1e293b;
 }
 
-/* =====================================
-   8. COURSE TAGS
-===================================== */
+/*COURSE TAGS*/
 
 .course-list {
   display: flex;
@@ -188,9 +172,7 @@
   font-weight: 600;
 }
 
-/* =====================================
-   9. LOADING SPINNER
-===================================== */
+/*LOADING SPINNER*/
 
 .loading-container {
   display: flex;
@@ -221,9 +203,7 @@
   }
 }
 
-/* =====================================
-   10. SEARCH BAR
-===================================== */
+/*SEARCH BAR*/
 
 .search-container {
   width: 90%;
@@ -253,9 +233,7 @@
   padding: 30px;
 }
 
-/* =====================================
-   11. FAVORITE BUTTON
-===================================== */
+/*FAVORITE BUTTON*/
 
 .favorite-button {
   position: absolute;
@@ -283,9 +261,7 @@
   background: #fee2e2;
 }
 
-/* =====================================
-   12. HEADER FAVORITES
-===================================== */
+/*HEADER FAVORITES*/
 
 .header-favorites {
   display: flex;
@@ -315,9 +291,44 @@
   align-items: center;
 }
 
-/* =====================================
-   13. RESPONSIVE DESIGN
-===================================== */
+/* SORT CONTROLS */
+.sort-controls {
+  width: 90%;
+  margin: 20px auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sort-controls button {
+  padding: 10px 18px;
+  border: 1px solid #d8b4fe;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #333333;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.sort-controls button:hover {
+  background: #ede9fe;
+}
+
+.sort-controls button.active {
+  background: #7047eb;
+  color: white;
+  border-color: #7047eb;
+}
+
+@media (max-width: 650px) {
+  .sort-controls {
+    justify-content: center;
+  }
+}
+
+/* RESPONSIVE DESIGN*/
 
 @media (max-width: 650px) {
   .student-grid {

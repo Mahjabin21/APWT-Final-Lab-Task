@@ -6,12 +6,14 @@ import StatBadge from "./components/StatBadge";
 import StudentCard from "./components/StudentCard";
 import SearchBar from "./components/SearchBar";
 import { Students, type Student } from "./data/students";
-
+import SortControls from "./components/SortControls";
+import type { SortOption } from "./components/SortControls";
 function App() {
   const [students, setStudents] = useState<Student[]>([]);
   const [loading, setLoading] = useState(true);
   const [favoriteCount, setFavoriteCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState<SortOption>("default");
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -29,6 +31,22 @@ function App() {
       student.major.toLowerCase().includes(searchQuery.toLowerCase())
     );
   });
+
+  //dynamc document title
+  useEffect(() => {
+    const count = filteredStudents.length;
+    document.title = `Dashboard - ${count}`;
+  }, [filteredStudents.length]);
+
+  //sorting
+  const sortedStudents = [...filteredStudents];
+  if (sortBy === "name") {
+    sortedStudents.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  if (sortBy === "cgpa") {
+    sortedStudents.sort((a, b) => b.cgpa - a.cgpa);
+  }
 
   // Calculate average GPA dynamically
   const averageCGPA =
@@ -57,7 +75,6 @@ function App() {
 
       <section className="stats-container">
         <StatBadge label="Total Students" value={students.length} />
-
         <StatBadge label="Average CGPA" value={averageCGPA} />
       </section>
 
@@ -73,7 +90,7 @@ function App() {
       ) : (
         <main className="student-grid">
           {filteredStudents.length > 0 ? (
-            filteredStudents.map((student) => (
+            sortedStudents.map((student) => (
               <StudentCard
                 key={student.id}
                 {...student}
@@ -85,6 +102,8 @@ function App() {
           )}
         </main>
       )}
+
+      <SortControls sortBy={sortBy} onSortChange={setSortBy} />
     </>
   );
 }

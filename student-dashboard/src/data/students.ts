@@ -34,17 +34,6 @@ export const Students: Student[] = [
     ],
   },
   {
-    name: "Arnisha Ahmed Nourin",
-    id: "23-52532-2",
-    avatar: "👩🏻‍💻",
-    cgpa: 3.91,
-    major: "Software Engineering",
-    courses: [
-      { courseName: "APWT", color: "#318bff" },
-      { courseName: "CVPR", color: "#048230" },
-    ],
-  },
-  {
     name: "Mishal",
     id: "24-55979-1",
     avatar: "👨🏻‍💻",
@@ -53,6 +42,17 @@ export const Students: Student[] = [
     courses: [
       { courseName: "APWT", color: "#318bff" },
       { courseName: "OS", color: "#048230" },
+    ],
+  },
+  {
+    name: "Arnisha Ahmed Nourin",
+    id: "23-52532-2",
+    avatar: "👩🏻‍💻",
+    cgpa: 3.91,
+    major: "Software Engineering",
+    courses: [
+      { courseName: "APWT", color: "#318bff" },
+      { courseName: "CVPR", color: "#048230" },
     ],
   },
 ];
