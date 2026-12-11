@@ -8,9 +8,8 @@ function StatBadge({ label, value }: StatBadgeProp) {
   return (
     <>
       <div className="stat-badge">
-        <p>
-          {label} {value}
-        </p>
+        <span>{label}: </span>
+        <span>{value}</span>
       </div>
     </>
   );

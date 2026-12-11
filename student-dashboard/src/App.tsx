@@ -1,77 +1,90 @@
 import "./App.css";
 import "./custom.css";
-//import CourseTag from "./components/CourseTag";
+import { useEffect, useState } from "react";
 import DashboardHeader from "./components/DashboardHeader";
 import StatBadge from "./components/StatBadge";
 import StudentCard from "./components/StudentCard";
-
-const students = [
-  {
-    name: "Maisha Mahjabin",
-    id: "23-54978-3",
-    avatar: "👩🏻‍💻",
-    gpa: 3.77,
-    major: "Software Engineering",
-    courses: [
-      { courseName: "APWT", color: "#318bff" },
-      { courseName: "NLP", color: "#048230" },
-    ],
-  },
-  {
-    name: "Israt Jahan Surovy",
-    id: "23-54972-3",
-    avatar: "👩🏻‍💻",
-    gpa: 3.87,
-    major: "Software Engineering",
-    courses: [
-      { courseName: "APWT", color: "#318bff" },
-      { courseName: "NLP", color: "#048230" },
-    ],
-  },
-  {
-    name: "Arnisha Ahmed Nourin",
-    id: "23-52532-2",
-    avatar: "👩🏻‍💻",
-    gpa: 3.91,
-    major: "Software Engineering",
-    courses: [
-      { courseName: "APWT", color: "#318bff" },
-      { courseName: "CVPR", color: "#048230" },
-    ],
-  },
-  {
-    name: "Mishal",
-    id: "24-55979-1",
-    avatar: "👨🏻‍💻",
-    gpa: 3.61,
-    major: "Software Engineering",
-    courses: [
-      { courseName: "APWT", color: "#318bff" },
-      { courseName: "OS", color: "#048230" },
-    ],
-  },
-];
+import SearchBar from "./components/SearchBar";
+import { Students, type Student } from "./data/students";
 
 function App() {
+  const [students, setStudents] = useState<Student[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [favoriteCount, setFavoriteCount] = useState(0);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setStudents(Students);
+      setLoading(false);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Search students by name or major
+  const filteredStudents = students.filter((student) => {
+    return (
+      student.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      student.major.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  });
+
+  // Calculate average GPA dynamically
+  const averageCGPA =
+    students.length > 0
+      ? (
+          students.reduce((total, student) => total + student.cgpa, 0) /
+          students.length
+        ).toFixed(2)
+      : "0.00";
+
+  // Update favorite count
+  const handleFavoriteChange = (isFavorite: boolean) => {
+    setFavoriteCount((previousCount) =>
+      isFavorite ? previousCount + 1 : Math.max(0, previousCount - 1),
+    );
+  };
+
   return (
     <>
       <DashboardHeader
         title="Student Dashboard"
         tagline="Welcome to our student portal"
-        navItems={["Home | ", "Students | ", "Courses | ", "About"]}
+        navItems={["Home", "Students", "Courses", "About"]}
+        favoriteCount={favoriteCount}
       />
 
-      <section>
-        <StatBadge label="Total Students: " value={students.length} />
-        <StatBadge label="Average GPA: " value="3.80" />
+      <section className="stats-container">
+        <StatBadge label="Total Students" value={students.length} />
+
+        <StatBadge label="Average CGPA" value={averageCGPA} />
       </section>
 
-      <h1>Our Students</h1>
-      <main className="student-grid">
-        {students.map((student) => (
-          <StudentCard key={student.id} {...student} />
-        ))}
-      </main>
+      <h2>Our Students</h2>
+
+      <SearchBar searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+
+      {loading ? (
+        <div className="loading-container">
+          <div className="spinner"></div>
+          <p>Loading students...</p>
+        </div>
+      ) : (
+        <main className="student-grid">
+          {filteredStudents.length > 0 ? (
+            filteredStudents.map((student) => (
+              <StudentCard
+                key={student.id}
+                {...student}
+                onFavoriteChange={handleFavoriteChange}
+              />
+            ))
+          ) : (
+            <p className="no-results">No students found!</p>
+          )}
+        </main>
+      )}
     </>
   );
 }

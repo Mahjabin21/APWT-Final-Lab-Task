@@ -1,4 +1,6 @@
+import { useState } from "react";
 import PropTypes from "prop-types";
+import type { FC } from "react";
 import CourseTag from "./CourseTag";
 import StatBadge from "./StatBadge";
 
@@ -11,50 +13,70 @@ interface StudentCardProp {
   name: string;
   id: string;
   avatar: string;
-  gpa: number;
+  cgpa: number;
   major: string;
   courses: Courses[];
+  onFavoriteChange: (isFavorite: boolean) => void;
 }
-function StudentCard({
+
+const StudentCard: FC<StudentCardProp> = ({
   name,
   id,
   avatar,
-  gpa,
+  cgpa,
   major,
   courses,
-}: StudentCardProp) {
-  return (
-    <>
-      <div className="student-card">
-        <section className="student-info">
-          <div className="student-avatar" role="img" aria-label={name}>
-            {avatar}
-          </div>
-          <p>Name: {name}</p>
-          <p>ID: {id}</p>
-          <p>Major: {major}</p>
-        </section>
+  onFavoriteChange,
+}) => {
+  const [isFavorite, setIsFavorite] = useState(false);
 
-        <StatBadge label="Gpa: " value={gpa} />
-        <section className="course-list">
-          {courses.map((item, index) => (
-            <CourseTag
-              key={index}
-              courseName={item.courseName}
-              color={item.color}
-            />
-          ))}
-        </section>
-      </div>
-    </>
+  const handleFavorite = () => {
+    const newFavoriteStatus = !isFavorite;
+
+    setIsFavorite(newFavoriteStatus);
+    onFavoriteChange(newFavoriteStatus);
+  };
+
+  return (
+    <article className="student-card">
+      <button
+        className={`favorite-button ${isFavorite ? "active" : ""}`}
+        onClick={handleFavorite}
+        aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+      >
+        {isFavorite ? "❤️" : "♡"}
+      </button>
+
+      <section className="student-info">
+        <div className="student-avatar" role="img" aria-label={name}>
+          {avatar}
+        </div>
+
+        <p className="student-name">Name: {name}</p>
+        <p>ID: {id}</p>
+        <p>Major: {major}</p>
+
+        <StatBadge label="CGPA" value={cgpa} />
+      </section>
+
+      <section className="course-list">
+        {courses.map((item, index) => (
+          <CourseTag
+            key={index}
+            courseName={item.courseName}
+            color={item.color}
+          />
+        ))}
+      </section>
+    </article>
   );
-}
+};
 
 StudentCard.propTypes = {
   name: PropTypes.string.isRequired,
   id: PropTypes.string.isRequired,
   avatar: PropTypes.string.isRequired,
-  gpa: PropTypes.number.isRequired,
+  cgpa: PropTypes.number.isRequired,
   major: PropTypes.string.isRequired,
   courses: PropTypes.arrayOf(
     PropTypes.shape({
@@ -62,5 +84,7 @@ StudentCard.propTypes = {
       color: PropTypes.string.isRequired,
     }).isRequired,
   ).isRequired,
+  onFavoriteChange: PropTypes.func.isRequired,
 };
+
 export default StudentCard;
