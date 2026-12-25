@@ -1,18 +1,17 @@
 import PropTypes from "prop-types";
+import { useTheme } from "../context/ThemeContext";
+import { useStudents } from "../context/StudentContext";
 
 interface DashboardHeaderProps {
   title: string;
   tagline: string;
   navItems: string[];
-  favoriteCount: number;
 }
 
-function DashboardHeader({
-  title,
-  tagline,
-  navItems,
-  favoriteCount,
-}: DashboardHeaderProps) {
+function DashboardHeader({ title, tagline, navItems }: DashboardHeaderProps) {
+  const { theme, toggleTheme } = useTheme();
+  const { favoriteCount } = useStudents();
+
   return (
     <header className="dashboard-header">
       <div className="header-content">
@@ -33,6 +32,10 @@ function DashboardHeader({
           <span>❤️ Favorites</span>
           <strong>{favoriteCount}</strong>
         </div>
+
+        <button className="theme-toggle" onClick={toggleTheme}>
+          {theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode"}
+        </button>
       </div>
     </header>
   );
@@ -42,7 +45,6 @@ DashboardHeader.propTypes = {
   title: PropTypes.string.isRequired,
   tagline: PropTypes.string.isRequired,
   navItems: PropTypes.arrayOf(PropTypes.string.isRequired).isRequired,
-  favoriteCount: PropTypes.number.isRequired,
 };
 
 export default DashboardHeader;

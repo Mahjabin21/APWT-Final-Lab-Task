@@ -1,42 +1,32 @@
-import PropTypes from "prop-types";
-import type { FC } from "react";
+import { useStudents } from "../context/StudentContext";
 
-export type SortOption = "default" | "name" | "cgpa";
+function SortControls() {
+  const { sortBy, setSortBy } = useStudents();
 
-interface SortControlProps {
-  sortBy: SortOption;
-  onSortChange: (option: SortOption) => void;
-}
-
-const SortControls: FC<SortControlProps> = ({ sortBy, onSortChange }) => {
   return (
     <section className="sort-controls">
       <button
         className={sortBy === "default" ? "active" : ""}
-        onClick={() => onSortChange("default")}
+        onClick={() => setSortBy("default")}
       >
         Default Order
       </button>
 
       <button
-        className={sortBy == "name" ? "active" : ""}
-        onClick={() => onSortChange("name")}
+        className={sortBy === "name" ? "active" : ""}
+        onClick={() => setSortBy("name")}
       >
         Name(A-Z)
       </button>
 
       <button
-        className={sortBy == "default" ? "active" : ""}
-        onClick={() => onSortChange("cgpa")}
+        className={sortBy === "cgpa" ? "active" : ""}
+        onClick={() => setSortBy("cgpa")}
       >
         CGPA (High to Low)
       </button>
     </section>
   );
-};
-SortControls.propTypes = {
-  sortBy: PropTypes.oneOf(["default", "name", "cgpa"]).isRequired,
-  onSortChange: PropTypes.func.isRequired,
-};
+}
 
 export default SortControls;

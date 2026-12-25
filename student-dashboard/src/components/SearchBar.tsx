@@ -1,27 +1,18 @@
-import PropTypes from "prop-types";
-import type { FC } from "react";
+import { useStudents } from "../context/StudentContext";
 
-interface SearchBarProps {
-  searchQuery: string;
-  onSearchChange: (query: string) => void;
-}
+function SearchBar() {
+  const { searchQuery, setSearchQuery } = useStudents();
 
-const SearchBar: FC<SearchBarProps> = ({ searchQuery, onSearchChange }) => {
   return (
     <div className="search-container">
       <input
         type="text"
-        placeholder="Search by student name or major..."
+        placeholder="Search by name or major..."
         value={searchQuery}
-        onChange={(event) => onSearchChange(event.target.value)}
+        onChange={(e) => setSearchQuery(e.target.value)}
       />
     </div>
   );
-};
-
-SearchBar.propTypes = {
-  searchQuery: PropTypes.string.isRequired,
-  onSearchChange: PropTypes.func.isRequired,
-};
+}
 
 export default SearchBar;

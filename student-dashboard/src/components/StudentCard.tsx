@@ -1,8 +1,8 @@
-import { useState } from "react";
 import PropTypes from "prop-types";
 import type { FC } from "react";
 import CourseTag from "./CourseTag";
 import StatBadge from "./StatBadge";
+import { useStudents } from "../context/StudentContext";
 
 interface Courses {
   courseName: string;
@@ -16,7 +16,6 @@ interface StudentCardProp {
   cgpa: number;
   major: string;
   courses: Courses[];
-  onFavoriteChange: (isFavorite: boolean) => void;
 }
 
 const StudentCard: FC<StudentCardProp> = ({
@@ -26,15 +25,12 @@ const StudentCard: FC<StudentCardProp> = ({
   cgpa,
   major,
   courses,
-  onFavoriteChange,
 }) => {
-  const [isFavorite, setIsFavorite] = useState(false);
+  const { favorites, toggleFavorite, removeStudent } = useStudents();
+  const isFavorite = favorites.includes(id);
 
   const handleFavorite = () => {
-    const newFavoriteStatus = !isFavorite;
-
-    setIsFavorite(newFavoriteStatus);
-    onFavoriteChange(newFavoriteStatus);
+    toggleFavorite(id);
   };
 
   return (
@@ -68,6 +64,9 @@ const StudentCard: FC<StudentCardProp> = ({
           />
         ))}
       </section>
+      <button className="remove-button" onClick={() => removeStudent(id)}>
+        Remove Student
+      </button>
     </article>
   );
 };
@@ -84,7 +83,6 @@ StudentCard.propTypes = {
       color: PropTypes.string.isRequired,
     }).isRequired,
   ).isRequired,
-  onFavoriteChange: PropTypes.func.isRequired,
 };
 
 export default StudentCard;
