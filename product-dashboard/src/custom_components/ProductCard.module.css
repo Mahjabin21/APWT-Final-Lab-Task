@@ -36,3 +36,14 @@
   font-size: var(--font-size-sm);
   margin-top: var(--space-sm);
 }
+
+.faded {
+  opacity: 0.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}

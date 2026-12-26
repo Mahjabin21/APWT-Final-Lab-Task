@@ -7,7 +7,7 @@ export default function AboutPage() {
       <h1 style={{ fontSize: "2rem", fontWeight: 700 }}>About</h1>
       <p>
         A Product Inventory dashboard built with the Next.js App Router,
-        TypeScript and mock data.
+        TypeScript and data from a NestJS API.
       </p>
       <p>Name: {studentName}</p>
       <p>ID: {studentId}</p>

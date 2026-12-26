@@ -1,10 +1,6 @@
-import { products } from "@/data/products";
+import HomeStats from "@/custom_components/HomeStats";
 
 export default function HomePage() {
-  const totalProducts = products.length;
-  const activeProducts = products.filter((p) => p.isActive).length;
-  const totalStock = products.reduce((sum, p) => sum + p.stock, 0);
-
   return (
     <div>
       <h1 style={{ fontSize: "2rem", fontWeight: 700 }}>
@@ -15,11 +11,7 @@ export default function HomePage() {
       >
         Track every product, its stock and its status in one place.
       </p>
-      <ul>
-        <li>Total products: {totalProducts}</li>
-        <li>Active products: {activeProducts}</li>
-        <li>Total stock: {totalStock}</li>
-      </ul>
+      <HomeStats />
     </div>
   );
 }
