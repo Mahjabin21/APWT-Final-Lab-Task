@@ -3,13 +3,20 @@
 import { useState, type FormEvent } from "react";
 import { api, getErrorMessages } from "@/lib/api";
 import type { Product } from "@/types/product";
+import Button from "./Button";
 import ErrorAlert from "./ErrorAlert";
-import styles from "./Form.module.css";
 
 type PriceStockFormProps = {
   product: Product;
-  onSaved: () => void; // the details page loads its data again
+  onSaved: () => void;
 };
+
+const inputBase =
+  "mt-1 block w-full rounded-lg border bg-white px-3 py-2 text-sm text-gray-900 " +
+  "focus:outline-none focus:ring-2 dark:bg-gray-800 dark:text-gray-100";
+const inputOk =
+  "border-gray-300 focus:border-brand focus:ring-brand/40 dark:border-gray-600";
+const inputBad = "border-red-500 focus:border-red-500 focus:ring-red-400/40";
 
 export default function PriceStockForm({
   product,
@@ -27,7 +34,6 @@ export default function PriceStockForm({
     setErrors([]);
     setSuccess("");
     try {
-      // PATCH = partial update: send ONLY price and stock
       await api.patch(`/products/${product.id}`, {
         price: Number(price),
         stock: Number(stock),
@@ -43,46 +49,59 @@ export default function PriceStockForm({
 
   function inputClass(field: string) {
     const invalid = errors.some((message) => message.startsWith(field));
-    return invalid ? `${styles.input} ${styles.inputError}` : styles.input;
+    return `${inputBase} ${invalid ? inputBad : inputOk}`;
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className={styles.form}>
-      <h2 style={{ fontWeight: 600 }}>Update price and stock</h2>
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="space-y-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900"
+    >
+      <h2 className="text-lg font-semibold">Quick update</h2>
       <ErrorAlert messages={errors} />
-      {success && <p className={styles.success}>{success}</p>}
+      {success && (
+        <p className="text-sm text-green-700 dark:text-green-400">{success}</p>
+      )}
 
-      <div className={styles.field}>
-        <label htmlFor="ps-price" className={styles.label}>
-          Price
-        </label>
-        <input
-          id="ps-price"
-          type="number"
-          step="0.01"
-          value={price}
-          onChange={(e) => setPrice(e.target.value)}
-          className={inputClass("price")}
-        />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor="ps-price"
+            className="block text-sm font-medium text-gray-700 dark:text-gray-200"
+          >
+            Price
+          </label>
+          <input
+            id="ps-price"
+            type="number"
+            step="0.01"
+            value={price}
+            onChange={(e) => setPrice(e.target.value)}
+            className={inputClass("price")}
+          />
+        </div>
+        <div>
+          <label
+            htmlFor="ps-stock"
+            className="block text-sm font-medium text-gray-700 dark:text-gray-200"
+          >
+            Stock
+          </label>
+          <input
+            id="ps-stock"
+            type="number"
+            step="1"
+            value={stock}
+            onChange={(e) => setStock(e.target.value)}
+            className={inputClass("stock")}
+          />
+        </div>
       </div>
 
-      <div className={styles.field}>
-        <label htmlFor="ps-stock" className={styles.label}>
-          Stock
-        </label>
-        <input
-          id="ps-stock"
-          type="number"
-          step="1"
-          value={stock}
-          onChange={(e) => setStock(e.target.value)}
-          className={inputClass("stock")}
-        />
-      </div>
-
-      <button type="submit" disabled={saving} className={styles.button}>
+      <Button type="submit" disabled={saving}>
         {saving ? "Updating..." : "Update"}
-      </button>
+      </Button>
     </form>
   );
 }

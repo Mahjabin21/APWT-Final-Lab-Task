@@ -2,15 +2,23 @@
 
 import { useState, type FormEvent } from "react";
 import type { ProductFormValues, ProductPayload } from "@/types/product";
+import Button from "./Button";
 import ErrorAlert from "./ErrorAlert";
-import styles from "./Form.module.css";
 
 type ProductFormProps = {
-  initialValues: ProductFormValues; // empty for "new", product data for "edit"
-  onSubmit: (payload: ProductPayload) => Promise<void>; // the page sends the request
+  initialValues: ProductFormValues;
+  onSubmit: (payload: ProductPayload) => Promise<void>;
   submitLabel: string;
-  errors: string[]; // backend validation messages
+  errors: string[];
 };
+
+const inputBase =
+  "mt-1 block w-full rounded-lg border bg-white px-3 py-2 text-sm text-gray-900 " +
+  "focus:outline-none focus:ring-2 dark:bg-gray-800 dark:text-gray-100";
+const inputOk =
+  "border-gray-300 focus:border-brand focus:ring-brand/40 dark:border-gray-600";
+const inputBad = "border-red-500 focus:border-red-500 focus:ring-red-400/40";
+const labelClass = "block text-sm font-medium text-gray-700 dark:text-gray-200";
 
 export default function ProductForm({
   initialValues,
@@ -21,18 +29,14 @@ export default function ProductForm({
   const [values, setValues] = useState<ProductFormValues>(initialValues);
   const [submitting, setSubmitting] = useState(false);
 
-  // NestJS messages start with the field name ("price must be ..."),
-  // so that input gets a red border.
   function inputClass(field: keyof ProductFormValues) {
     const invalid = errors.some((message) => message.startsWith(field));
-    return invalid ? `${styles.input} ${styles.inputError}` : styles.input;
+    return `${inputBase} ${invalid ? inputBad : inputOk}`;
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    // Inputs give text: turn price and stock into numbers.
-    // Optional fields are only sent when they are filled in.
     const payload: ProductPayload = {
       name: values.name.trim(),
       category: values.category.trim(),
@@ -40,9 +44,8 @@ export default function ProductForm({
     };
     if (values.price !== "") payload.price = Number(values.price);
     if (values.stock !== "") payload.stock = Number(values.stock);
-    if (values.description.trim() !== "") {
+    if (values.description.trim() !== "")
       payload.description = values.description.trim();
-    }
 
     setSubmitting(true);
     await onSubmit(payload);
@@ -50,11 +53,15 @@ export default function ProductForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className={styles.form}>
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="space-y-5 rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900"
+    >
       <ErrorAlert messages={errors} />
 
-      <div className={styles.field}>
-        <label htmlFor="name" className={styles.label}>
+      <div>
+        <label htmlFor="name" className={labelClass}>
           Name
         </label>
         <input
@@ -66,9 +73,9 @@ export default function ProductForm({
         />
       </div>
 
-      <div className={styles.field}>
-        <label htmlFor="description" className={styles.label}>
-          Description (optional)
+      <div>
+        <label htmlFor="description" className={labelClass}>
+          Description <span className="text-gray-400">(optional)</span>
         </label>
         <textarea
           id="description"
@@ -81,36 +88,37 @@ export default function ProductForm({
         />
       </div>
 
-      <div className={styles.field}>
-        <label htmlFor="price" className={styles.label}>
-          Price
-        </label>
-        <input
-          id="price"
-          type="number"
-          step="0.01"
-          value={values.price}
-          onChange={(e) => setValues({ ...values, price: e.target.value })}
-          className={inputClass("price")}
-        />
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="price" className={labelClass}>
+            Price
+          </label>
+          <input
+            id="price"
+            type="number"
+            step="0.01"
+            value={values.price}
+            onChange={(e) => setValues({ ...values, price: e.target.value })}
+            className={inputClass("price")}
+          />
+        </div>
+        <div>
+          <label htmlFor="stock" className={labelClass}>
+            Stock <span className="text-gray-400">(optional)</span>
+          </label>
+          <input
+            id="stock"
+            type="number"
+            step="1"
+            value={values.stock}
+            onChange={(e) => setValues({ ...values, stock: e.target.value })}
+            className={inputClass("stock")}
+          />
+        </div>
       </div>
 
-      <div className={styles.field}>
-        <label htmlFor="stock" className={styles.label}>
-          Stock (optional)
-        </label>
-        <input
-          id="stock"
-          type="number"
-          step="1"
-          value={values.stock}
-          onChange={(e) => setValues({ ...values, stock: e.target.value })}
-          className={inputClass("stock")}
-        />
-      </div>
-
-      <div className={styles.field}>
-        <label htmlFor="category" className={styles.label}>
+      <div>
+        <label htmlFor="category" className={labelClass}>
           Category
         </label>
         <input
@@ -122,21 +130,22 @@ export default function ProductForm({
         />
       </div>
 
-      <div className={styles.checkbox}>
+      <div className="flex items-center gap-2">
         <input
           id="isActive"
           type="checkbox"
           checked={values.isActive}
           onChange={(e) => setValues({ ...values, isActive: e.target.checked })}
+          className="h-4 w-4 rounded border-gray-300 accent-brand"
         />
-        <label htmlFor="isActive" className={styles.label}>
+        <label htmlFor="isActive" className={labelClass}>
           Active
         </label>
       </div>
 
-      <button type="submit" disabled={submitting} className={styles.button}>
+      <Button type="submit" disabled={submitting}>
         {submitting ? "Saving..." : submitLabel}
-      </button>
+      </Button>
     </form>
   );
 }

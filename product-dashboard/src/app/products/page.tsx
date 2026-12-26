@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { api, extractData, getErrorMessages, sortNewestFirst } from "@/lib/api";
 import type { Product } from "@/types/product";
+import Button, { buttonStyles } from "@/custom_components/Button";
 import ErrorAlert from "@/custom_components/ErrorAlert";
 import ProductCard from "@/custom_components/ProductCard";
-import styles from "@/custom_components/Form.module.css";
+import { SkeletonGrid } from "@/custom_components/SkeletonCard";
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -15,7 +16,6 @@ export default function ProductsPage() {
   const [loading, setLoading] = useState(true);
   const [errors, setErrors] = useState<string[]>([]);
 
-  // GET /products
   useEffect(() => {
     async function loadProducts() {
       try {
@@ -32,7 +32,6 @@ export default function ProductsPage() {
     loadProducts();
   }, []);
 
-  // GET /products/search?keyword
   async function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setLoading(true);
@@ -51,7 +50,6 @@ export default function ProductsPage() {
     }
   }
 
-  // PATCH /products/:id/toggle
   async function handleToggle(id: number) {
     setErrors([]);
     try {
@@ -63,9 +61,9 @@ export default function ProductsPage() {
     }
   }
 
-  // DELETE /products/:id
   async function handleDelete(product: Product) {
-    if (!window.confirm(`Delete "${product.name}"?`)) return;
+    if (!window.confirm(`Delete "${product.name}"? This cannot be undone.`))
+      return;
     setErrors([]);
     try {
       await api.delete(`/products/${product.id}`);
@@ -76,87 +74,65 @@ export default function ProductsPage() {
   }
 
   return (
-    <div style={{ display: "grid", gap: "var(--space-lg)" }}>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: "var(--space-md)",
-        }}
-      >
-        <h1 style={{ fontSize: "2rem", fontWeight: 700 }}>Products</h1>
-        <Link href="/products/new" className={styles.linkButton}>
+    <div className="space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="text-3xl font-bold">Products</h1>
+        <Link href="/products/new" className={buttonStyles("primary")}>
           + Add Product
         </Link>
       </div>
 
-      <form
-        onSubmit={handleSearch}
-        style={{ display: "flex", gap: "var(--space-sm)" }}
-      >
+      <form onSubmit={handleSearch} className="flex flex-col gap-2 sm:flex-row">
+        <label htmlFor="search" className="sr-only">
+          Search products
+        </label>
         <input
+          id="search"
           type="text"
           placeholder="Search by name..."
-          aria-label="Search products"
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
-          className={styles.input}
-          style={{ flex: 1 }}
+          className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40 dark:border-gray-600 dark:bg-gray-800"
         />
-        <button type="submit" disabled={loading} className={styles.button}>
+        <Button type="submit" disabled={loading}>
           Search
-        </button>
+        </Button>
       </form>
 
       {categories.length > 0 && (
-        <p
-          style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-sm)" }}
-        >
-          <span>Categories:</span>
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-gray-500 dark:text-gray-400">Categories:</span>
           {categories.map((category) => (
             <Link
               key={category}
               href={`/products/category/${encodeURIComponent(category)}`}
-              style={{ color: "var(--color-primary)" }}
+              className="rounded-full border border-gray-300 px-3 py-1 hover:border-brand hover:text-brand dark:border-gray-600 dark:hover:border-blue-400 dark:hover:text-blue-400"
             >
               {category}
             </Link>
           ))}
-        </p>
+        </div>
       )}
 
       <ErrorAlert messages={errors} />
 
       {loading ? (
-        <p>Loading...</p>
+        <SkeletonGrid />
       ) : products.length === 0 && errors.length === 0 ? (
-        <p>No products yet.</p>
+        <p className="text-gray-600 dark:text-gray-400">No products yet.</p>
       ) : (
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
-            gap: "var(--space-lg)",
-          }}
-        >
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
             <ProductCard key={product.id} product={product}>
-              <button
-                type="button"
+              <Button
+                variant="secondary"
                 onClick={() => handleToggle(product.id)}
-                className={styles.secondary}
               >
                 Toggle Active
-              </button>
-              <button
-                type="button"
-                onClick={() => handleDelete(product)}
-                className={styles.danger}
-              >
+              </Button>
+              <Button variant="danger" onClick={() => handleDelete(product)}>
                 Delete
-              </button>
+              </Button>
             </ProductCard>
           ))}
         </div>

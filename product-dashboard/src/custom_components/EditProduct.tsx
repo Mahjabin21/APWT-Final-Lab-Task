@@ -24,7 +24,6 @@ export default function EditProduct({ id }: EditProductProps) {
   const [loadErrors, setLoadErrors] = useState<string[]>([]);
   const [saveErrors, setSaveErrors] = useState<string[]>([]);
 
-  // GET /products/:id — fill the form with the current values
   useEffect(() => {
     async function loadProduct() {
       try {
@@ -45,11 +44,9 @@ export default function EditProduct({ id }: EditProductProps) {
     loadProduct();
   }, [id]);
 
-  // PUT /products/:id — replace all editable fields (never id/createdAt/updatedAt)
   async function replaceProduct(payload: ProductPayload) {
     setSaveErrors([]);
     try {
-      // Empty description means "no description", so send null
       await api.put(`/products/${id}`, {
         ...payload,
         description: payload.description ?? null,
@@ -61,11 +58,14 @@ export default function EditProduct({ id }: EditProductProps) {
   }
 
   return (
-    <div style={{ display: "grid", gap: "var(--space-lg)" }}>
-      <Link href={`/products/${id}`} style={{ color: "var(--color-primary)" }}>
+    <div className="mx-auto max-w-2xl space-y-6">
+      <Link
+        href={`/products/${id}`}
+        className="text-sm text-brand hover:underline dark:text-blue-400"
+      >
         ← Back to details
       </Link>
-      <h1 style={{ fontSize: "2rem", fontWeight: 700 }}>Edit Product</h1>
+      <h1 className="text-3xl font-bold">Edit Product</h1>
 
       <ErrorAlert messages={loadErrors} />
 
@@ -77,7 +77,9 @@ export default function EditProduct({ id }: EditProductProps) {
           errors={saveErrors}
         />
       ) : (
-        loadErrors.length === 0 && <p>Loading...</p>
+        loadErrors.length === 0 && (
+          <p className="text-gray-600 dark:text-gray-400">Loading...</p>
+        )
       )}
     </div>
   );

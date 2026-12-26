@@ -20,7 +20,6 @@ export default function NewProductPage() {
   const router = useRouter();
   const [errors, setErrors] = useState<string[]>([]);
 
-  // POST /products
   async function createProduct(payload: ProductPayload) {
     setErrors([]);
     try {
@@ -32,11 +31,14 @@ export default function NewProductPage() {
   }
 
   return (
-    <div style={{ display: "grid", gap: "var(--space-lg)" }}>
-      <Link href="/products" style={{ color: "var(--color-primary)" }}>
+    <div className="mx-auto max-w-2xl space-y-6">
+      <Link
+        href="/products"
+        className="text-sm text-brand hover:underline dark:text-blue-400"
+      >
         ← Back to products
       </Link>
-      <h1 style={{ fontSize: "2rem", fontWeight: 700 }}>Add Product</h1>
+      <h1 className="text-3xl font-bold">Add Product</h1>
       <ProductForm
         initialValues={emptyValues}
         onSubmit={createProduct}
